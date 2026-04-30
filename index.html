@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador Diário</title>
+    <link rel="stylesheet" href="stilo.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📅 Meu Dia</h1>
+            <div class="date-info">
+                <p id="currentDate"></p>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-btn active" data-tab="today">📋 Hoje</button>
+            <button class="nav-btn" data-tab="history">📊 Histórico</button>
+        </div>
+
+        <!-- TODAY TAB -->
+        <div id="today-tab" class="tab-content active">
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-value" id="totalTasks">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="completedTasks">0</span>
+                    <span class="stat-label">Concluídas</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="pendingTasks">0</span>
+                    <span class="stat-label">Pendentes</span>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="work">🏢 Trabalho</button>
+                <button class="filter-btn" data-filter="health">💪 Saúde</button>
+                <button class="filter-btn" data-filter="study">📚 Estudos</button>
+                <button class="filter-btn" data-filter="personal">🎯 Pessoal</button>
+            </div>
+
+            <!-- Add Task Form -->
+            <form id="taskForm" class="task-form">
+                <input type="text" id="taskInput" placeholder="O que você precisa fazer?" required>
+                
+                <div class="form-row">
+                    <select id="categorySelect" required>
+                        <option value="work">🏢 Trabalho</option>
+                        <option value="health">💪 Saúde</option>
+                        <option value="study">📚 Estudos</option>
+                        <option value="personal">🎯 Pessoal</option>
+                    </select>
+
+                    <select id="prioritySelect" required>
+                        <option value="low">Baixa Prioridade</option>
+                        <option value="medium" selected>Média Prioridade</option>
+                        <option value="high">Alta Prioridade</option>
+                    </select>
+
+                    <input type="time" id="timeInput">
+                </div>
+
+                <button type="submit" class="btn-add">+ Adicionar Tarefa</button>
+            </form>
+
+            <!-- Task List -->
+            <div class="tasks-container">
+                <ul id="taskList" class="task-list"></ul>
+                <div id="emptyState" class="empty-state">
+                    <p>✨ Nenhuma tarefa. Seu dia está livre!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- HISTORY TAB -->
+        <div id="history-tab" class="tab-content">
+            <!-- History Stats -->
+            <div class="history-stats">
+                <div class="history-stat">
+                    <span class="history-stat-value" id="weekCompleted">0</span>
+                    <span class="history-stat-label">Esta Semana</span>
+                </div>
+                <div class="history-stat">
+                    <span class="history-stat-value" id="monthCompleted">0</span>
+                    <span class="history-stat-label">Este Mês</span>
+                </div>
+                <div class="history-stat">
+                    <span class="history-stat-value" id="streak">0</span>
+                    <span class="history-stat-label">Sequência 🔥</span>
+                </div>
+            </div>
+
+            <!-- History Timeline -->
+            <div class="history-timeline">
+                <div id="historyList" class="history-list"></div>
+                <div id="historyEmpty" class="empty-state">
+                    <p>📭 Sem histórico ainda. Complete tarefas para criar um!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scrip.js"></script>
+</body>
+</html>
